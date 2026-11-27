@@ -6,6 +6,31 @@
 
 1. `import { pool } from '../src/config/db'` insert this line into any database backed file.
 
+    `server/src/config/db.ts` itself (so this note doesn't assume a file that isn't shown anywhere — full working version, see `node-postgres.md` for why each piece is there):
+    ```TS
+    import { Pool } from 'pg'
+
+    export const pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+    })
+
+    pool.on('error', (err) => {
+      console.error('Unexpected error on idle client', err)
+    })
+
+    process.on('SIGINT', async () => {
+      await pool.end()
+      process.exit(0)
+    })
+
+    process.on('SIGTERM', async () => {
+      await pool.end()
+      process.exit(0)
+    })
+    ```
+    `dotenv.config()` must run before this file is ever imported (e.g. at the top of `index.ts`), since the `Pool` reads `process.env.DATABASE_URL` the moment it's constructed.
+
 2. **any `.env` files need to be place in git ignore.**
     - `git check-ignore -v server/.env.test` to test if it worked
 ---
@@ -50,11 +75,16 @@
 
 2. Add these lines to ` jest.config.js `
 
-    
-    ` setupFiles: ['server/tests/setup.ts'], `
+    don't change rootDir
+    ` setupFiles: ['<rootDir>/tests/setup.ts'], `
 
     **runs relative to where you run npm test. so if it's server/ then run it there**
+    Check it worked from the repo root
+    `git check-ignore -v server/.env.test`
 
+    run 
+    `npm test`
+    To see if it works, assuming there are preexsiting tests, otherwise write one.
 ## Notes
 In the db backed test files, wipe the tables before each test so tests don't depend on each other.
 ` beforeEach(() => pool.query('TRUNCATE users RESTART IDENTITY CASCADE'))

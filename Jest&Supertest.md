@@ -46,3 +46,47 @@ describe('POST /api/createTodo', () => {
 
 
 `
+
+### Running tests
+
+One file
+npm test -- < test file name>
+
+One test in one file
+
+npm test -- < test file name > -t "< specific test name ">
+
+
+
+
+
+
+
+## Ways to test
+
+### 
+
+input   = what the user would send
+result  = the schema's verdict on it (and the cleaned version if it passed)
+
+expect(result.success).toBe(true)   → the schema must accept it (REAL check)
+if (result.success) { ... }         → "now that it's the success shape..." (for TypeScript)
+   expect(result.data).toEqual(...) → the cleaned data must look like this (REAL check)
+
+   
+``` TS
+describe('Valid register input', () => {
+    it('Email returns trimmed and lowercase.', () => {
+        const input = {email: ' Test@Example.COM', password: 'Minecraft123'}
+        const result = registerSchema.safeParse(input)
+
+        expect(result.success).toBe(true)
+        if(result.success) {
+            expect(result.data).toEqual({
+                email: 'test@example.com',
+                password: 'Minecraft123'
+            })
+        }
+
+    })
+}) ```
