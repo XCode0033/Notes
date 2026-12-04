@@ -12,6 +12,7 @@ npm install zod
 ```TS
 // In zod file
 import * as z from "zod";
+
 ```
 ---
 
@@ -196,3 +197,12 @@ type BInput = z.input<typeof B>; // => number
   type Person = z.infer<typeof Person>;
   // => { name: string; age: number; }
   ```
+  - By default, all properties are required, to make certain properties optionsal,
+```TS
+const Dog = z.object({
+  name: z.string(),
+  age: z.number().optional(),
+});
+ 
+Dog.parse({ name: "Yeller" }); // ✅
+```

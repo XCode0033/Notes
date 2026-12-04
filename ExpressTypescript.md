@@ -3,6 +3,7 @@
 
 npm init -y
 npm install express
+npm i --save-dev @types/express (because import wont allow it)
 npm install -D nodemon concurrently
 
 2. `tsconfig.json`
@@ -14,7 +15,7 @@ npx tsc --init
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "commonjs",
+    "module": "commonjs", // <--- change to common
     "rootDir": "src",
     "outDir": "dist",
     "strict": true,

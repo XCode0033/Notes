@@ -48,7 +48,7 @@ npm install dotenv
 `config/db.ts`
 1. `dotenv` loaded before anything database runs
 ```bash
-DATABASE_URL=postgres://xavier@localhost:5432/appname
+DATABASE_URL=postgres://xavier@localhost:5432/dbname
 ```
 `src/server/index.ts`
 ```TS
